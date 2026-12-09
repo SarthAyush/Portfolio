@@ -10,7 +10,10 @@ import {
   Brain,
   Database,
 } from "lucide-react";
+import GridDistortion from "./react-bits/GridDistortion";
 import "../styles/Hero.css";
+
+const portrait = "/images/headshot.webp";
 
 const Hero = () => {
   const heroRef = useRef(null);
@@ -202,10 +205,20 @@ const Hero = () => {
 
           <div className="hero-profile-image">
 
-            <img
-              src="/images/headshot.png"
-              alt="Sarthak Saxena"
-            />
+            <div className="hero-portrait">
+              <img src={portrait} alt="Sarthak Saxena" />
+              <div className="hero-portrait-effect" aria-hidden="true">
+                <GridDistortion
+                  imageSrc={portrait}
+                  grid={15}
+                  radius={0.26}
+                  strength={0.09}
+                  softness={0.15}
+                  idle={0}
+                  intro={false}
+                />
+              </div>
+            </div>
 
           </div>
 

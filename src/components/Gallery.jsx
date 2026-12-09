@@ -11,6 +11,8 @@ import {
   ChevronRight,
   Sparkles,
 } from "lucide-react";
+import DriftWall from "./react-bits/DriftWall";
+import MaskedHeading from "./react-bits/MaskedHeading";
 import "../styles/Gallery.css";
 
 
@@ -505,58 +507,58 @@ const GalleryLightbox = ({ selected, onClose }) => {
    GALLERY
 ========================================================= */
 
+const images = [
+  {
+    src: "/images/arena.webp",
+    caption: "The Arena",
+    description:
+      "A wide shot of the Agentforce World Tour Mumbai venue, where hundreds of Trailblazers gathered for a day of AI-powered innovation.",
+    size: "large",
+    position: "center",
+    icon: <Trophy size={15} />,
+    number: "01",
+  },
+  {
+    src: "/images/with-trophy.webp",
+    caption: "Finalist Moment",
+    description:
+      "Celebrating as a Hackathon Finalist, the moment the hard work on Agentforce and Data Cloud paid off.",
+    size: "tall",
+    position: "center",
+    icon: <Award size={15} />,
+    number: "02",
+  },
+  {
+    src: "/images/at-stage.webp",
+    caption: "Pitching the Solution",
+    description:
+      "Presenting our Agentforce-powered retail store expansion solution on stage during the Hackathon finals.",
+    size: "medium",
+    position: "center",
+    icon: <Mic size={15} />,
+    number: "03",
+  },
+  {
+    src: "/images/community-session.webp",
+    caption: "Community Session",
+    description:
+      "Speaking at a Trailblazer Community Session, sharing insights on Agentforce and Data Cloud with fellow developers.",
+    size: "medium",
+    position: "center",
+    icon: <Mic size={15} />,
+    number: "04",
+  },
+];
+
+const wallItems = images.map(({ src, caption }) => ({
+  image: src,
+  title: caption,
+}));
+
 const Gallery = () => {
 
   const [selected, setSelected] =
     useState(null);
-
-
-  /* =======================================================
-     IMAGES
-  ======================================================= */
-
-  const images = [
-    {
-      src: "/images/arena.webp",
-      caption: "The Arena",
-      description:
-        "A wide shot of the Agentforce World Tour Mumbai venue, where hundreds of Trailblazers gathered for a day of AI-powered innovation.",
-      size: "large",
-      position: "center",
-      icon: <Trophy size={15} />,
-      number: "01",
-    },
-    {
-      src: "/images/with-trophy.webp",
-      caption: "Finalist Moment",
-      description:
-        "Celebrating as a Hackathon Finalist, the moment the hard work on Agentforce and Data Cloud paid off.",
-      size: "tall",
-      position: "center",
-      icon: <Award size={15} />,
-      number: "02",
-    },
-    {
-      src: "/images/at-stage.webp",
-      caption: "Pitching the Solution",
-      description:
-        "Presenting our Agentforce-powered retail store expansion solution on stage during the Hackathon finals.",
-      size: "medium",
-      position: "center",
-      icon: <Mic size={15} />,
-      number: "03",
-    },
-    {
-      src: "/images/community-session.webp",
-      caption: "Community Session",
-      description:
-        "Speaking at a Trailblazer Community Session, sharing insights on Agentforce and Data Cloud with fellow developers.",
-      size: "medium",
-      position: "center",
-      icon: <Mic size={15} />,
-      number: "04",
-    },
-  ];
 
 
   /* =======================================================
@@ -693,15 +695,20 @@ const Gallery = () => {
         </motion.div>
 
 
-        <h2>
-
-          Agentforce World Tour{" "}
-
-          <span>
-            Mumbai
-          </span>
-
-        </h2>
+        <MaskedHeading
+          text="Agentforce World Tour Mumbai"
+          aria-label="Agentforce World Tour Mumbai"
+          src="/images/arena.webp"
+          className="gallery-title"
+          textScale={0.06}
+          weight={900}
+          brightness={1.25}
+          tint="#7dd3fc"
+          outline
+          outlineColor="#bae6fd"
+          outlineWidth={0.7}
+          reveal="fade"
+        />
 
 
         <p>
@@ -781,6 +788,23 @@ const Gallery = () => {
       {/* ===================================================
           GALLERY GRID
       =================================================== */}
+
+      <div className="gallery-drift-preview">
+        <DriftWall
+          items={wallItems}
+          decorative
+          columns={4}
+          tileWidth={230}
+          tileHeight={146}
+          tilt={12}
+          turn={-8}
+          speed={24}
+          dim={0.85}
+          fade={0.35}
+          pauseOnHover
+          overlayColor="#032d60"
+        />
+      </div>
 
       <div
         className="gallery-container"

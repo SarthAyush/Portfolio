@@ -171,47 +171,20 @@
         }
 
 
-        .gallery-heading h2 {
-
-          margin:
-            0;
-
-          font-size:
-            clamp(
-              2rem,
-              5vw,
-              3.5rem
-            );
-
-          line-height:
-            1.1;
-
-          font-weight:
-            900;
-
-          letter-spacing:
-            -1.5px;
-
+        .gallery-heading .gallery-title {
+          font-size: clamp(1.25rem, 5vw, 3.5rem);
+          color: #bae6fd;
         }
 
-
-        .gallery-heading h2 span {
-
-          background:
-            linear-gradient(
-              90deg,
-              #1b96ff,
-              #7dd3fc
-            );
-
-          -webkit-background-clip:
-            text;
-
-          -webkit-text-fill-color:
-            transparent;
-
+        .gallery-drift-preview {
+          position: relative;
+          z-index: 1;
+          width: min(100%, 1100px);
+          height: clamp(140px, 25vw, 280px);
+          margin: 0 auto 2rem;
+          overflow: hidden;
+          border-radius: 24px;
         }
-
 
         .gallery-heading p {
 
