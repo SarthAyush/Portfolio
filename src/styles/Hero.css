@@ -1327,22 +1327,3 @@
   }
 
 }
-
-.hero-portrait {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  border-radius: 50%;
-}
-
-.hero-portrait-effect {
-  position: absolute;
-  inset: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-portrait-effect {
-    display: none;
-  }
-}

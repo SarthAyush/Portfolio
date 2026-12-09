@@ -13,10 +13,7 @@ import {
   MessageCircle,
   IdCard,
 } from "lucide-react";
-import FallingText from "./react-bits/FallingText";
 import "../styles/Contact.css";
-
-const taglineHighlights = ["Salesforce", "AI", "Innovation"];
 
 const Contact = () => {
   const [form, setForm] = useState({
@@ -626,16 +623,22 @@ const Contact = () => {
         }}
       >
 
-        <FallingText
-          text="Salesforce × AI × Innovation"
-          highlightWords={taglineHighlights}
-          trigger="hover"
-          accentColor="#7dd3fc"
-          fontSize="clamp(0.95rem, 3.2vw, 1.35rem)"
-          restoreDelay={1.5}
-          scatter={0.25}
-          draggable={false}
-        />
+        <span>
+          Salesforce
+        </span>
+
+        <i>×</i>
+
+        <span>
+          AI
+        </span>
+
+        <i>×</i>
+
+        <span>
+          Innovation
+        </span>
+
       </motion.div>
 
     </section>

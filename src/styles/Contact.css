@@ -1210,17 +1210,72 @@
 ========================================================= */
 
 .contact-bottom {
-  position: relative;
-  z-index: 2;
-  width: min(100%, 34rem);
-  height: 9rem;
-  margin: 4rem auto 0;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 24px;
-  background: rgba(255, 255, 255, 0.06);
-  color: rgba(255, 255, 255, 0.6);
-  font-weight: 700;
+
+  position:
+    relative;
+
+  z-index:
+    2;
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  gap:
+    .6rem;
+
+  width:
+    fit-content;
+
+  margin:
+    4rem auto 0;
+
+  padding:
+    .7rem 1.1rem;
+
+  border-radius:
+    999px;
+
+  background:
+    rgba(255,255,255,.06);
+
+  border:
+    1px solid
+    rgba(255,255,255,.1);
+
+  color:
+    rgba(255,255,255,.6);
+
+  font-size:
+    .65rem;
+
+  font-weight:
+    700;
+
+}
+
+
+.contact-bottom span {
+
+  color:
+    #7dd3fc;
+
+}
+
+
+.contact-bottom i {
+
+  color:
+    rgba(255,255,255,.3);
+
+  font-style:
+    normal;
+
 }
 
 
@@ -1318,6 +1373,15 @@
   }
 
 
+  .contact-bottom {
+
+    flex-wrap:
+      wrap;
+
+    text-align:
+      center;
+
+  }
 
 }
 
