@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
+import ControlRoom from "./components/ControlRoom";
 import "./App.css";
+import "./ControlRoom.css";
 
 const photos = [
   ["arena.webp", "Inside the Mumbai venue"],
@@ -54,7 +56,7 @@ function Contact() {
 }
 
 export default function App() {
-  const [dark, setDark] = useState(() => localStorage.getItem("portfolio_theme") === "dark");
+  const [dark, setDark] = useState(() => localStorage.getItem("portfolio_theme") !== "light");
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
     localStorage.setItem("portfolio_theme", dark ? "dark" : "light");
@@ -65,13 +67,13 @@ export default function App() {
     <button className="theme" aria-label="Dark theme" aria-pressed={dark} onClick={() => setDark(!dark)}>{dark ? "☀" : "◐"}</button>
   </header><main id="main" className="wrap">
     <section className="hero"><div><p className="label">Salesforce developer · Noida, India</p><h1>Sarthak<br/><em>Saxena</em><i>.</i></h1>
-      <p className="lede">I build Salesforce applications and connect the data, people, and workflows behind them.</p>
+      <p className="lede">I build Salesforce applications that bring retail data, AI agents, and business workflows together.</p>
       <div className="actions"><a className="action" href="#projects">Explore my work ↓</a><a href={resume} download>Download résumé ↗</a></div></div>
-      <figure className="portrait"><img src="/images/headshot.webp" alt="Sarthak Saxena" /><figcaption>Astrea IT Services <span>Salesforce Developer</span></figcaption></figure>
+      <ControlRoom />
     </section>
     <section id="projects"><h2>Selected work</h2><article className="feature"><img src="/images/at-stage.webp" alt="Presenting at the Agentforce World Tour in Mumbai" loading="lazy" /><div>
       <p className="label">Agentforce Hackathon finalist</p><h3>Retail store expansion</h3><p>Our team brought retail data together in Data Cloud and used Agentforce to automate steps in planning a new store. We presented the solution at the World Tour finals in Mumbai.</p><a href="#gallery">View event photos ↓</a></div></article></section>
-    <section id="about" className="spread"><h2>Profile</h2><div><p className="intro">At Astrea IT Services, I turn business processes into Salesforce apps, integrations, and automations.</p>
+    <section id="about" className="spread"><div><img className="profile-photo" src="/images/headshot.webp" alt="Sarthak Saxena" loading="lazy" /><h2>Profile</h2></div><div><p className="intro">At Astrea IT Services, I turn business processes into Salesforce apps, integrations, and automations.</p>
       <p>I hold three Salesforce certifications: Agentforce Specialist, Platform App Builder, and Platform Developer I. I’m a five-time Trailhead Ranger and earned my B.Tech in Computer Science and Engineering in 2025.</p><a href={trail}>Trailblazer profile ↗</a></div></section>
     <section id="experience" className="spread"><h2>Experience</h2><div>{roles.map(([date, role, company, summary]) => <article className="entry" key={role}><p className="label">{date}</p><h3>{role}</h3><strong>{company}</strong><p>{summary}</p></article>)}</div></section>
     <section id="skills"><h2>Technical skills</h2><div className="skills">{tools.map(([category, list]) => <div key={category}><h3>{category}</h3><p>{list}</p></div>)}</div></section>
