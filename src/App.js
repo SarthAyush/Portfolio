@@ -1,7 +1,21 @@
 import { useEffect, useRef, useState } from "react";
 import Masthead from "./components/Masthead";
+import Certifications from "./components/Certifications";
+import CaseStudy from "./components/CaseStudy";
+import TrailheadWidget from "./components/TrailheadWidget";
+import FieldNotes from "./components/FieldNotes";
+import Speaking from "./components/Speaking";
+import Testimonials from "./components/Testimonials";
+import Skills from "./components/Skills";
 import "./App.css";
 import "./Newspaper.css";
+import "./styles/Certifications.css";
+import "./styles/CaseStudy.css";
+import "./styles/Trailhead.css";
+import "./styles/FieldNotes.css";
+import "./styles/Speaking.css";
+import "./styles/Testimonials.css";
+import "./styles/Skills.css";
 
 const photos = [
   ["arena.webp", "Inside the Mumbai venue"],
@@ -76,6 +90,12 @@ export default function App() {
     <section id="about" className="spread"><div><img className="profile-photo" src="/images/headshot.webp" alt="Sarthak Saxena" loading="lazy" /><h2>Profile</h2></div><div><p className="intro">At Astrea IT Services, I turn business processes into Salesforce apps, integrations, and automations.</p>
       <p>I hold three Salesforce certifications: Agentforce Specialist, Platform App Builder, and Platform Developer I. I’m a five-time Trailhead Ranger and earned my B.Tech in Computer Science and Engineering in 2025.</p><a href={trail}>Trailblazer profile ↗</a></div></section>
     <section id="experience" className="spread"><h2>Experience</h2><div>{roles.map(([date, role, company, summary]) => <article className="entry" key={role}><p className="label">{date}</p><h3>{role}</h3><strong>{company}</strong><p>{summary}</p></article>)}</div></section>
-    <section id="skills"><h2>Technical skills</h2><div className="skills">{tools.map(([category, list]) => <div key={category}><h3>{category}</h3><p>{list}</p></div>)}</div></section>
+    <Skills />
+    <Certifications />
+    <TrailheadWidget />
+    <CaseStudy />
+    <FieldNotes />
+    <Speaking />
+    <Testimonials />
     <Gallery /></main><Contact /></>;
 }

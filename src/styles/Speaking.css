@@ -1,0 +1,140 @@
+.speaking-section {
+  padding: clamp(3rem, 6vw, 5.6rem) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.speaking-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  max-width: 800px;
+}
+
+.speaking-card {
+  display: flex;
+  gap: 1.5rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: clamp(1.5rem, 2.5vw, 2rem);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .speaking-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+  }
+}
+
+.speaking-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.speaking-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.speaking-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.speaking-role {
+  font: 600 0.7rem/1.4 ui-monospace, monospace;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.speaking-date {
+  font: 0.75rem/1.4 ui-monospace, monospace;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.speaking-title {
+  font-family: Georgia, serif;
+  font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin: 0 0 0.4rem;
+  color: var(--ink);
+}
+
+.speaking-event {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 0 0 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.speaking-event strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.speaking-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.speaking-desc {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0 0 1rem;
+}
+
+.speaking-link {
+  font: 600 0.8rem/1.4 ui-monospace, monospace;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: auto;
+  transition: opacity 0.2s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .speaking-link:hover {
+    opacity: 0.8;
+  }
+}
+
+@media (max-width: 600px) {
+  .speaking-card {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .speaking-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+}

@@ -1,0 +1,107 @@
+.trailhead-section {
+  padding: clamp(2rem, 4vw, 4rem) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.trailhead-container {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  padding: clamp(2rem, 4vw, 3rem);
+  text-align: center;
+}
+
+.trailhead-header {
+  margin-bottom: 2rem;
+}
+
+.trailhead-header .label {
+  font: 600 0.7rem/1.4 ui-monospace, monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 0.5rem;
+}
+
+.trailhead-header h3 {
+  font-family: Georgia, serif;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: var(--ink);
+}
+
+.trailhead-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.trail-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.25rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .trail-stat:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+  }
+}
+
+.stat-icon {
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.stat-value {
+  font: bold 1.75rem/1 Georgia, serif;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.25rem;
+}
+
+.stat-label {
+  font: 0.75rem/1.4 ui-monospace, monospace;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.trailhead-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font: 600 0.85rem/1.4 ui-monospace, monospace;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .trailhead-link:hover {
+    opacity: 0.8;
+  }
+}
+
+@media (max-width: 768px) {
+  .trailhead-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .trailhead-grid {
+    grid-template-columns: 1fr;
+  }
+}
