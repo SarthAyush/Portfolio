@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import ControlRoom from "./components/ControlRoom";
+import Masthead from "./components/Masthead";
 import "./App.css";
-import "./ControlRoom.css";
+import "./Newspaper.css";
 
 const photos = [
   ["arena.webp", "Inside the Mumbai venue"],
@@ -27,7 +27,7 @@ function Gallery() {
   const dialog = useRef(null);
   const [photo, setPhoto] = useState(photos[0]);
   return <section id="gallery">
-    <h2>From the field</h2>
+    <h2>Dispatches from the field</h2>
     <div className="photos">{photos.map(item => <button key={item[0]} onClick={() => {
       setPhoto(item);
       dialog.current.showModal();
@@ -56,22 +56,22 @@ function Contact() {
 }
 
 export default function App() {
-  const [dark, setDark] = useState(() => localStorage.getItem("portfolio_theme") !== "light");
+  const [dark, setDark] = useState(() => localStorage.getItem("newspaper_theme") === "dark");
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
-    localStorage.setItem("portfolio_theme", dark ? "dark" : "light");
+    localStorage.setItem("newspaper_theme", dark ? "dark" : "light");
   }, [dark]);
   return <><a className="skip" href="#main">Skip to content</a><header id="home" className="wrap">
-    <a className="brand" href="#home" aria-label="Sarthak Saxena home">ss<i>.</i></a>
+    <Masthead />
     <nav aria-label="Portfolio"><a href="#projects">Work</a><a href="#about">Profile</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav>
     <button className="theme" aria-label="Dark theme" aria-pressed={dark} onClick={() => setDark(!dark)}>{dark ? "☀" : "◐"}</button>
   </header><main id="main" className="wrap">
     <section className="hero"><div><p className="label">Salesforce developer · Noida, India</p><h1>Sarthak<br/><em>Saxena</em><i>.</i></h1>
       <p className="lede">I build Salesforce applications that bring retail data, AI agents, and business workflows together.</p>
       <div className="actions"><a className="action" href="#projects">Explore my work ↓</a><a href={resume} download>Download résumé ↗</a></div></div>
-      <ControlRoom />
+      <figure className="hero-photo"><img src="/images/headshot.webp" alt="Sarthak Saxena" /><figcaption>Sarthak Saxena · Salesforce Developer, Astrea IT Services</figcaption></figure>
     </section>
-    <section id="projects"><h2>Selected work</h2><article className="feature"><img src="/images/at-stage.webp" alt="Presenting at the Agentforce World Tour in Mumbai" loading="lazy" /><div>
+    <section id="projects"><h2>The project desk</h2><article className="feature"><img src="/images/at-stage.webp" alt="Presenting at the Agentforce World Tour in Mumbai" loading="lazy" /><div>
       <p className="label">Agentforce Hackathon finalist</p><h3>Retail store expansion</h3><p>Our team brought retail data together in Data Cloud and used Agentforce to automate steps in planning a new store. We presented the solution at the World Tour finals in Mumbai.</p><a href="#gallery">View event photos ↓</a></div></article></section>
     <section id="about" className="spread"><div><img className="profile-photo" src="/images/headshot.webp" alt="Sarthak Saxena" loading="lazy" /><h2>Profile</h2></div><div><p className="intro">At Astrea IT Services, I turn business processes into Salesforce apps, integrations, and automations.</p>
       <p>I hold three Salesforce certifications: Agentforce Specialist, Platform App Builder, and Platform Developer I. I’m a five-time Trailhead Ranger and earned my B.Tech in Computer Science and Engineering in 2025.</p><a href={trail}>Trailblazer profile ↗</a></div></section>
